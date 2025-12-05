@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recordatorios de Pagos</title>
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Firebase v8 -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+
+</head>
+<body>
+  <header>
+    <h1>Recordatorios de Pagos</h1>
+    <div class="top-right">
+      <span id="userEmail"></span>
+      <button id="logoutBtn">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="left">
+      <h2>Nuevo recordatorio</h2>
+      <form id="formAdd">
+        <input id="name" placeholder="Nombre del servicio" required>
+        <input id="amount" placeholder="Monto (opcional)" type="number">
+        <input id="dueDate" type="date" required>
+        <input id="city" placeholder="Ciudad" value="Mexico City">
+        <input id="fileInput" type="file" accept="image/*">
+        <textarea id="note" placeholder="Nota (opcional)"></textarea>
+        <button type="submit">Guardar</button>
+      </form>
+
+      <h3>Filtrar</h3>
+      <select id="filter">
+        <option value="all">Todos</option>
+        <option value="pending">Pendientes</option>
+        <option value="paid">Pagados</option>
+      </select>
+    </section>
+
+    <section class="right">
+      <div class="card">
+        <h3></h3>
+        <div id="weatherInfo">–</div>
+      </div>
+
+      <div class="card">
+        <h3>Pagos registrados</h3>
+        <ul id="paymentsList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
